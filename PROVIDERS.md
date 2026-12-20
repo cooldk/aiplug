@@ -1,4 +1,4 @@
-# Supported Providers Directory (490+ Providers, 930+ Routes)
+# Supported Providers Directory (435 Providers, 830 Routes)
 
 This document contains the complete, authoritative reference of all supported AI providers and runtime transports in **AIPlug**.
 
@@ -9,19 +9,18 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 ## Table of Contents
 
 - [Frontier Labs & Flagship APIs (74)](#frontier-labs-flagship-apis)
-- [API Gateways & Unified Proxies (132)](#api-gateways-unified-proxies)
-- [Aggregators & Multi-Provider Routers (20)](#aggregators-multi-provider-routers)
+- [API Gateways & Unified Proxies (120)](#api-gateways-unified-proxies)
+- [Aggregators & Multi-Provider Routers (18)](#aggregators-multi-provider-routers)
 - [IaaS, Bare-Metal & GPU Clouds (63)](#iaas-bare-metal-gpu-clouds)
 - [Enterprise Cloud & Sovereign Infrastructure (43)](#enterprise-cloud-sovereign-infrastructure)
 - [Local Runtimes & Offline Servers (28)](#local-runtimes-offline-servers)
 - [Search & Web Retrieval APIs (19)](#search-web-retrieval-apis)
 - [Audio, Speech-to-Text & Text-to-Speech (15)](#audio-speech-to-text-text-to-speech)
-- [Image & Video Generation (20)](#image-video-generation)
+- [Image & Video Generation (17)](#image-video-generation)
 - [Dedicated Embeddings & Vector Providers (5)](#dedicated-embeddings-vector-providers)
-- [OAuth & Developer Platforms (22)](#oauth-developer-platforms)
-- [Session & Web-Based Endpoints (34)](#session-web-based-endpoints)
-- [Free & No-Auth Endpoints (10)](#free-no-auth-endpoints)
-- [Domain-Specific & Specialized AI (6)](#domain-specific-specialized-ai)
+- [OAuth & Developer Platforms (20)](#oauth-developer-platforms)
+- [Free & No-Auth Endpoints (7)](#free-no-auth-endpoints)
+- [Domain-Specific & Specialized AI (5)](#domain-specific-specialized-ai)
 - [Cloud Coding & Autonomous Agents (3)](#cloud-coding-autonomous-agents)
 
 ---
@@ -106,8 +105,8 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [Aleph Alpha](https://docs.aleph-alpha.com) | `aleph-alpha` | `Custom Pharia deployment` | `ALEPH_ALPHA_API_KEY` | ✓ OpenAI | Chat inference is on your own Pharia deployment, not one public base URL. |
 | [WebWright](https://webwright.ai) | `webwright` | `https://webwright.ai/v1` | `WEBWRIGHT_API_KEY` | ✓ OpenAI | Wren R1 chat, transcription and web search behind one OpenAI-compatible base URL. |
 
-<a id="api-gateways-unified-proxies"></a><a id="api-gateways--unified-proxies-132"></a>
-## API Gateways & Unified Proxies (132)
+<a id="api-gateways-unified-proxies"></a><a id="api-gateways--unified-proxies-120"></a>
+## API Gateways & Unified Proxies (120)
 
 | Provider | Slug | API Base URL | Default Env Var | Wire Protocol | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -135,7 +134,6 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [ZenMux](https://zenmux.ai) | `zenmux` | `https://zenmux.ai/api/v1` | `ZENMUX_API_KEY` | ✓ OpenAI | OpenCode-supported; enterprise routing across 200+ models |
 | [Sakana AI (Fugu)](https://console.sakana.ai) | `sakana-fugu` | `https://api.sakana.ai/v1` | `SAKANA_API_KEY` | ✓ OpenAI | Trained multi-agent orchestrator; routes to frontier LLM pool via single OpenAI-compatible API |
 | [Prism API](https://go165.github.io/prism-api-promo/) | `prism-api` | `https://sub2api.558686.xyz/v1` | `PRISM_API_KEY` | ✓ OpenAI | Independent OpenAI-compatible gateway for overseas developers; low-cost GPT-5.5 access and crypto-friendly recharge/voucher options |
-| [DiscountedTokens](https://discountedtokens.com) | `discountedtokens` | `https://discountedtokens.com/v1` | `DISCOUNTEDTOKENS_API_KEY` | ✓ OpenAI | Budget resale of GPT-5.x family; OpenAI/Anthropic/Responses compatible; ~80% below retail |
 | [XiuRouter](https://router.xiu.ai/) | `xiurouter` | `https://router-api.xiu.ai/v1` | `XIUROUTER_API_KEY` | ✓ OpenAI | Usage-based gateway with OpenAI Chat Completions and Responses, Anthropic Messages, Gemini GenerateContent, scoped keys, and request-level usage and cost records |
 | [SAGG](https://api.privatedeskai.com) | `sagg` | `https://api.privatedeskai.com/v1` | `SAGG_API_KEY` | ✓ OpenAI | Multi-provider failover gateway; a flat-rate Super Deal tier ($0.028/1M tokens, separate key) is also available |
 | [AIWave](https://aiwave.live/) | `aiwave` | `https://aiwave.live/v1` | `AIWAVE_API_KEY` | ✓ OpenAI | Chinese AI providers with USD billing, dated pricing, and request-level usage records |
@@ -143,7 +141,6 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [9router](https://www.npmjs.com/package/9router) | `9router` | `http://localhost:20130/v1` | — | Native / Custom | OpenAI-compatible multi-provider gateway or local proxy. |
 | [1min.AI](https://1min.ai) | `oneminai` | `https://api.1min.ai/api/chat-with-ai` | `ONEMINAI_API_KEY` | ✓ OpenAI | Create an API key at https://docs.1min.ai/docs/api/create-api-key, then paste it here.; 1min.ai uses a proprietary chat API (single prompt string + SSE) instead of OpenAI chat/completions. |
 | [Cheaper Inference](https://cheaperinference.com) | `cheaperinference` | `https://api.cheaperinference.com/v1` | `CHEAPERINFERENCE_API_KEY` | ✓ OpenAI | Create an API key at https://cheaperinference.com/ (needs the `inference` scope), then paste the ir_live_… token here. |
-| [Freebuff](https://freebuff.com) | `freebuff` | `https://www.codebuff.com/api/v1` | `FREEBUFF_API_KEY` | ✓ OpenAI | Free Codebuff / Freebuff AI models.; Enter Freebuff / Codebuff Auth Token (obtained via CLI login or automated harvester).; Token is authenticated against Codebuff upstream session pool. |
 | [Charm Hyper](https://hyper.charm.land) | `charm-hyper` | `https://hyper.charm.land/v1` | `CHARM_HYPER_API_KEY` | ✓ OpenAI | 100 free monthly Hypercredits on signup; Create an API key at https://hyper.charm.land, then paste it here as a Bearer token. |
 | [AgentRouter](https://agentrouter.org) | `agentrouter` | `https://agentrouter.org/v1` | `AGENTROUTER_API_KEY` | Native / Custom | $200 free credits on signup - multi-model routing gateway; Get $200 free credits at https://agentrouter.org/register — no credit card required. |
 | [UnoRouter](https://unorouter.ai) | `unorouter` | `https://api.unorouter.com/v1` | `UNOROUTER_API_KEY` | ✓ OpenAI | Models with the :free suffix do not debit balance; limit is 1 request/minute per free model per user.; Create an API key at https://unorouter.ai, then paste it here as a Bearer token. |
@@ -173,18 +170,11 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [DGrid](https://dgrid.ai) | `dgrid` | `https://api.dgrid.ai/v1` | `DGRID_API_KEY` | ✓ OpenAI | DGrid Free Models Router: 10 requests/minute and 100 requests/day. A $5 lifetime top-up unlocks up to 20 requests/minute and 1,000 requests/day.; Create a DGrid API key at https://dgrid.ai, then use https://api.dgrid.ai/v1 as the OpenAI-compatible base URL. |
 | [Qiniu](https://www.qiniu.com) | `qiniu` | `https://api.qnaigc.com/v1` | `QINIU_API_KEY` | ✓ OpenAI | Create a Qiniu AI inference API key at https://portal.qiniu.com/ai-inference/api-key, then paste it here as a Bearer token. OpenAI-compatible endpoint at https://api.qnaigc.com/v1, proxying DeepSeek, Claude, Kimi and more behind one key. |
 | [OrcaRouter](https://www.orcarouter.ai) | `orcarouter` | `https://api.orcarouter.ai/v1` | `ORCAROUTER_API_KEY` | ✓ OpenAI | Create an API key (starts with sk-orca-) at https://www.orcarouter.ai, then paste it as a Bearer token. OpenAI-compatible endpoint at https://api.orcarouter.ai/v1. |
-| [Api.airforce](https://api.airforce) | `api-airforce` | `https://api.airforce/v1` | `AIRFORCE_API_KEY` | ✓ OpenAI | 55 free tier models including Grok-3, Claude 3.7, Qwen3, Kimi-K2, Gemini 2.5 Flash, DeepSeek-V3; Get your API key from https://panel.api.airforce — OpenAI-compatible endpoint at https://api.airforce/v1 |
 | [CrofAI](https://crof.ai) | `crof` | `https://crof.ai/v1` | `CROF_API_KEY` | ✓ OpenAI | OpenAI-compatible multi-provider gateway or local proxy. |
 | [BazaarLink](https://bazaarlink.ai) | `bazaarlink` | `https://bazaarlink.ai/api/v1` | `BAZAARLINK_API_KEY` | ✓ OpenAI | Free tier: 4M tokens/day per account with auto:free routing — zero-cost inference, no credit card required.; Use your BazaarLink API key (starts with sk-bl-) in Authorization: Bearer <key>. OpenAI SDK works with base URL https://bazaarlink.ai/api/v1. Models use provider/model-name format.; Create a free API key at https://bazaarlink.ai — model 'auto:free' routes to zero-cost inference. All models use the provider/… |
 | [Synthetic](https://synthetic.new) | `synthetic` | `https://api.synthetic.new/openai/v1` | `SYNTHETIC_API_KEY` | ✓ OpenAI | OpenAI-compatible multi-provider gateway or local proxy. |
 | [Kilo Gateway](https://kilo.ai) | `kilo-gateway` | `https://api.kilo.ai/api/gateway` | `KILO_GATEWAY_API_KEY` | ✓ OpenAI | OpenAI-compatible multi-provider gateway or local proxy. |
 | [Dahl](https://inference.dahl.global) | `dahl` | `https://inference.dahl.global/v1` | `DAHL_API_KEY` | ✓ OpenAI | Free — MiniMax M2.7, Kimi K2.6. Click 'Add Account' to auto-generate a token, or add your own API key.; Click 'Add Account' to auto-generate a token, or add a manual API key.; Auto-generate a token or paste your own API key.; Dahl auto-generates tokens via https://inference.dahl.global/tokens. No signup needed. Rate limits apply. You can also add your own API key. |
-| [FreeTheAi](https://freetheai.xyz) | `freetheai` | `https://api.freetheai.xyz/v1` | `FREETHEAI_API_KEY` | ✓ OpenAI | Free OpenAI-compatible gateway — sign up via Discord for an API key.; Join the FreeTheAi Discord to get your free API key. |
-| [g4f.space — Groq](https://g4f.space) | `g4f-groq` | `https://g4f.space/api/groq/v1` | `G4F_GROQ_API_KEY` | ✓ OpenAI | Anonymous access to Groq requires proof-of-work cake credits from g4f.dev/chat; alternatively, use a g4f.dev member API key. Limits vary.; Bake anonymous cake credits at g4f.dev/chat, or use a g4f.dev member key (create one at g4f.dev/members.html).; Its Terms and Privacy links were unavailable when last verified… |
-| [g4f.space — Gemini](https://g4f.space) | `g4f-gemini` | `https://g4f.space/api/gemini/v1` | `G4F_GEMINI_API_KEY` | ✓ OpenAI | Anonymous access to Gemini requires proof-of-work cake credits from g4f.dev/chat; alternatively, use a g4f.dev member API key. Limits vary.; Bake anonymous cake credits at g4f.dev/chat, or use a g4f.dev member key (create one at g4f.dev/members.html).; Its Terms and Privacy links were unavailable when last verifi… |
-| [g4f.space — Pollinations](https://g4f.space) | `g4f-pollinations` | `https://g4f.space/api/pollinations/v1` | `G4F_POLLINATIONS_API_KEY` | ✓ OpenAI | Anonymous access to Pollinations requires proof-of-work cake credits from g4f.dev/chat; alternatively, use a g4f.dev member API key. Limits vary.; Bake anonymous cake credits at g4f.dev/chat, or use a g4f.dev member key (create one at g4f.dev/members.html).; Its Terms and Privacy links were unavailable when last… |
-| [g4f.space — Ollama](https://g4f.space) | `g4f-ollama` | `https://g4f.space/api/ollama/v1` | `G4F_OLLAMA_API_KEY` | ✓ OpenAI | Anonymous access to hosted Ollama requires proof-of-work cake credits from g4f.dev/chat; alternatively, use a g4f.dev member API key. Limits vary.; Bake anonymous cake credits at g4f.dev/chat, or use a g4f.dev member key (create one at g4f.dev/members.html).; Its Terms and Privacy links were unavailable when last… |
-| [g4f.space — NVIDIA](https://g4f.space) | `g4f-nvidia` | `https://g4f.space/api/nvidia/v1` | `G4F_NVIDIA_API_KEY` | ✓ OpenAI | Anonymous access to NVIDIA NIM requires proof-of-work cake credits from g4f.dev/chat; alternatively, use a g4f.dev member API key. Limits vary.; Bake anonymous cake credits at g4f.dev/chat, or use a g4f.dev member key (create one at g4f.dev/members.html).; Its Terms and Privacy links were unavailable when last ve… |
 | [LLM7.io](https://llm7.io) | `llm7` | `https://api.llm7.io/v1` | `LLM7_API_KEY` | ✓ OpenAI | No signup required - 2 req/s, 20 RPM, 100 req/hr free tier; Use any non-empty key (for example 'unused'). If older built-in models return model_unavailable, use Available Models → Import from /models or Auto-Sync; verified live model: gemini-3.1-flash-lite.; Works without API key (use 'unused' as key). Get free token at token.llm7.io for higher limits. |
 | [LlamaGate](https://llamagate.ai) | `llamagate` | `https://llamagate.ai/v1` | `LLAMAGATE_API_KEY` | ✓ OpenAI | OpenAI-compatible multi-provider gateway or local proxy. |
 | [Gitlawb Opengateway (MiMo)](https://opengateway.gitlawb.com) | `gitlawb` | `https://opengateway.gitlawb.com/v1/xiaomi-mimo` | `GITLAWB_API_KEY` | ✓ OpenAI | Free MiMo (xiaomi/mimo-v2.5) revoked 2026-05 — Opengateway is now a pay-as-you-go credit gateway; no recurring free model.; Get your API key from Gitlawb Opengateway dashboard. |
@@ -196,8 +186,6 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [Empower](https://docs.empower.dev) | `empower` | `https://api.empower.dev/v1` | `EMPOWER_API_KEY` | Native / Custom | Bearer API key for the Empower OpenAI-compatible endpoint.; Empower exposes OpenAI-compatible chat on https://app.empower.dev/api/v1 with tool-calling support on empower-functions. |
 | [Factory](https://factory.ai) | `factory` | `https://api.factory.ai/v1` | `FACTORY_API_KEY` | ✓ OpenAI | Bearer API key for the Factory OpenAI-compatible gateway.; Get your Factory API key at https://app.factory.ai/settings/api-keys, then paste it as a Bearer token. OpenAI-compatible endpoint at https://api.factory.ai/v1. |
 | [BluesMinds](https://www.bluesminds.com) | `bluesminds` | `https://api.bluesminds.com/v1` | `BLUESMINDS_API_KEY` | ✓ OpenAI | Free daily pi credits — supports 200+ models including GPT-4o, GPT-4.1, Claude Sonnet 4.5, Gemini 2.0 Flash, DeepSeek V4, Qwen, Kimi K2; Get your API key at https://www.bluesminds.com — OpenAI-compatible endpoint at https://api.bluesminds.com/v1 with free daily credits. VIP models (Claude Opus 4.5, Gemini 2.5 Pro) consume pi credits. |
-| [FreeModel.dev](https://freemodel.dev) | `freemodel-dev` | `https://api.freemodel.dev/v1` | `FREEMODEL_DEV_API_KEY` | ✓ OpenAI | $300 free credits on signup — no credit card required. Access GPT-5.4 and GPT-5.5 (OpenAI's latest flagship models) through an OpenAI-compatible API.; Get $300 free API credits at https://freemodel.dev — no payment info required. OpenAI-compatible endpoint. GPT-5.4 and GPT-5.5 models available. |
-| [FreeAIAPIKey](https://freeaiapikey.com) | `freeaiapikey` | `https://api.freeaiapikey.com/v1` | `FREEAI_API_KEY` | ✓ OpenAI | Discounted API proxy for 40+ models including GPT-5, Claude Opus 4.6, Claude Sonnet 4.6, Qwen 3.5. Get your API key at https://freeaiapikey.com/dashboard. Base URL: https://freeaiapikey.com/v1. |
 | [OpenAdapter](https://openadapter.dev) | `openadapter` | `https://api.openadapter.in/v1` | `OPENADAPTER_API_KEY` | ✓ OpenAI | Free tier with a generous quota and no credit card — 15+ open-source models with daily quota. Get your API key at https://dashboard.openadapter.in.; Use your OpenAdapter API key in Authorization: Bearer sk-cv-<key>. Fully OpenAI-compatible. API base URL: https://api.openadapter.in/v1.; OpenAdapter exposes an OpenAI-compatible chat completions endpoint at https://api.openadapter.in/v1/chat/completions, aggregating… |
 | [DIT.ai](https://dit.ai) | `dit` | `https://api.dit.ai/v1` | `DIT_API_KEY` | ✓ OpenAI | Use your dit.ai API key in Authorization: Bearer <key>. Fully OpenAI-compatible — a drop-in replacement, just change the base URL to https://api.dit.ai/v1.; dit.ai (Distributed Intelligence Trade) is an OpenAI-compatible router/gateway with dynamic per-request pricing, exposing /v1/chat/completions at https://api.dit.ai/v1.; spend/savings analytics live in the dit.ai dashboard. |
 | [TokenRouter](https://tokenrouter.com) | `tokenrouter` | `https://api.tokenrouter.com/v1` | `TOKENROUTER_API_KEY` | ✓ OpenAI | Free tier includes the MiniMax 3 model. Get your API key at https://tokenrouter.com.; Use your TokenRouter API key in Authorization: Bearer <key>. Fully OpenAI-compatible. API base URL: https://api.tokenrouter.com/v1.; TokenRouter exposes an OpenAI-compatible chat completions endpoint at https://api.tokenrouter.com/v1/chat/completions, plus a working /v1/models catalog. |
@@ -211,7 +199,6 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [Routeway](https://routeway.ai) | `routeway` | `https://api.routeway.ai/v1` | `ROUTEWAY_API_KEY` | ✓ OpenAI | Free models (:free suffix) at ~5 RPM / 200 RPD across Llama, Nemotron, Step and Laguna.; Create a free API key at routeway.ai, then paste it here as a Bearer token.; OpenAI-compatible endpoint at https://api.routeway.ai/v1 with a public /models catalog (236 models). Cloudflare fronts the API and requires a browser-style User-Agent. |
 | [NaraRouter](https://bynara.id) | `nara` | `https://router.bynara.id/v1` | `NARA_API_KEY` | ✓ OpenAI | Free plan: one 7M tokens/day bucket per account (15 req/min) across the plan's 8 models; others need credit.; Create a free NaraRouter account, link your Telegram (required before /v1 answers), then paste the key here as a Bearer token.; OpenAI-compatible endpoint at https://router.bynara.id/v1. Free-tier models are pinned |
 | [Regolo AI](https://regolo.ai) | `regolo` | `https://api.regolo.ai` | `REGOLO_API_KEY` | ✓ OpenAI | Get your Regolo API key from regolo.ai, then paste it here as a Bearer token.; OpenAI-compatible endpoint at https://api.regolo.ai/v1 with dynamic model discovery (19 models). |
-| [Void AI](https://voidai.app) | `void-ai` | `https://api.voidai.app/v1` | `VOID_AI_API_KEY` | ✓ OpenAI | The public model catalog marks some models with a free plan requirement, but access is conditional and no numeric quota is confirmed.; Use https://api.voidai.app/v1 only after confirming authentication, account eligibility and terms. Treat this integration as experimental until the blocked documentation becomes public. |
 | [HelixMind](https://helixmind.online) | `helixmind` | `https://helixmind.online/v1` | `HELIXMIND_API_KEY` | ✓ OpenAI | Previously circulated 3 RPM/50 RPD and no-card claims were not confirmed during the 2026-08-02 audit; current quota and billing require account verification.; Create a helix- key and use https://helixmind.online/v1. OpenAI requests use Bearer authentication; the Anthropic-compatible messages endpoint accepts x-api-key. |
 | [Logfare](https://logfare.ai) | `logfare` | `https://logfare.ai/v1` | `LOGFARE_API_KEY` | ✓ OpenAI | Free OpenAI-compatible inference — no rate limits, no card. Logfare logs every request (prompts, completions, metadata) for internal research; opt out at /consent. Read https://logfare.ai/tos and https://logfare.ai/privacy before use.; Create a free account at https://logfare.ai/register (username/password, no email verification) to get an instant API key, then paste it here as a Bearer token.; Create a free API k… |
 | [TabiToken](https://tabitoken.com) | `tabitoken` | `https://tabitoken.com/v1` | `TABITOKEN_API_KEY` | Native / Custom | Create an sk- key at https://tabitoken.com and use https://tabitoken.com. The Anthropic-compatible /v1/messages endpoint (default) takes x-api-key; /v1/chat/completions takes Bearer. |
@@ -244,12 +231,12 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [TheRouter](https://therouter.ai) | `therouter` | `https://api.therouter.ai/v1` | `THEROUTER_API_KEY` | ✓ OpenAI | Hosted multi-provider model API; OpenAI-compatible chat completions. |
 | [Kunavo](https://kunavo.com/docs/quickstart) | `kunavo` | `https://api.kunavo.com/v1` | `KUNAVO_API_KEY` | ✓ OpenAI | OpenAI-compatible chat for Claude and GPT. Use the model ID without a provider prefix. |
 
-<a id="aggregators-multi-provider-routers"></a><a id="aggregators--multi-provider-routers-20"></a>
-## Aggregators & Multi-Provider Routers (20)
+<a id="aggregators-multi-provider-routers"></a><a id="aggregators--multi-provider-routers-18"></a>
+## Aggregators & Multi-Provider Routers (18)
 
 | Provider | Slug | API Base URL | Default Env Var | Wire Protocol | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [AIPlug Fallback Router](https://github.com/memoryblock-io/aiplug) | `fallback` | `Multi-provider failover chain` | `—` | ✓ OpenAI | Automatic failover across multiple providers on 429, timeout, or network outage |
+| [AIPlug Fallback Router](https://github.com/docmd-io/aiplug) | `fallback` | `Multi-provider failover chain` | `-` | ✓ OpenAI | Automatic failover across multiple providers on 429, timeout, or network outage |
 | [AIMLAPI](https://aimlapi.com) | `aimlapi` | `https://api.aimlapi.com/v1` | `AIMLAPI_KEY` | ✓ OpenAI | 300+ models; free tier available |
 | [Eden AI](https://edenai.co) | `eden-ai` | `https://api.edenai.co/v2` | `EDENAI_API_KEY` | Native / Custom | Multi-provider under one API |
 | [LemonData](https://lemondata.ai) | `lemondata` | `https://api.lemondata.ai/v1` | `LEMONDATA_API_KEY` | ✓ OpenAI | 300+ models; $1 free credits |
@@ -257,13 +244,11 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [302.AI](https://302.ai) | `302-ai` | `https://api.302.ai/v1` | `AI302_API_KEY` | ✓ OpenAI | OpenCode-supported; unified OpenAI-compatible gateway for 100+ models |
 | [FrogBot](https://frogbot.ai) | `frogbot` | `https://app.frogbot.ai/api` | `FROGBOT_API_KEY` | ✓ OpenAI | OpenCode-supported; unified AI subscription for chat, embeddings, audio, and images |
 | [AnyAPI AI](https://anyapi.ai) | `anyapi` | `https://api.anyapi.ai/v1` | `ANYAPI_KEY` | ✓ OpenAI | Free plan: 100,000 ANY Tokens/day and 100 RPM for eligible Free/Basic models; no credit card required.; Create and verify an AnyAPI account, then use https://api.anyapi.ai/v1 as the OpenAI-compatible base URL. |
-| [Electron Hub](https://www.electronhub.ai) | `electronhub` | `https://api.electronhub.ai/v1` | `ELECTRONHUB_API_KEY` | ✓ OpenAI | Free plan: 5 RPM, $0.25 weekly credits and 10 Neutrinos/day for :free models; family budgets also apply.; Create a free API key at https://app.electronhub.ai, then use https://api.electronhub.ai/v1 as the OpenAI-compatible base URL. |
 | [ChatAnywhere](https://chatanywhere.tech) | `chatanywhere` | `https://api.chatanywhere.org/v1` | `CHATANYWHERE_API_KEY` | ✓ OpenAI | Personal, educational or research use only: public documentation cites 10,000 points/day and 200 requests/day per IP/key; do not use for commercial traffic.; Create a ChatAnywhere key linked to GitHub, then use https://api.chatanywhere.org/v1 outside China. Review the non-commercial terms before enabling it. |
 | [PiAPI](https://piapi.ai) | `piapi` | `https://api.piapi.ai` | `PIAPI_KEY` | Native / Custom | Multi-vendor model marketplace under one API key. |
 | [GoAPI](https://api.getgoapi.com) | `getgoapi` | `https://api.getgoapi.com/v1` | `GETGOAPI_KEY` | Native / Custom | Multi-vendor model marketplace under one API key. |
 | [TheB.AI](https://theb.ai) | `thebai` | `https://api.theb.ai/v1` | `THEBAI_API_KEY` | Native / Custom | Bearer API key for the TheB.AI OpenAI-compatible gateway. |
 | [Poe](https://creator.poe.com/api-reference) | `poe` | `https://api.poe.com` | `POE_API_KEY` | ✓ OpenAI | Bearer API key for the Poe OpenAI-compatible API.; Poe exposes OpenAI-compatible chat and responses on https://api.poe.com/v1, with authenticated balance checks on /usage/current_balance. |
-| [Naga.ac](https://naga.ac) | `naga-ac` | `https://api.naga.ac/v1` | `NAGA_AC_API_KEY` | ✓ OpenAI | Free models include Nemotron 3 Ultra (free) and Llama 3.3 70B Instruct (Free). Paid models require credits. Google/GitHub/Discord signup.; Get API key at naga.ac — Google/GitHub/Discord signup available.; Models marked :free are publicly listed, but no numeric quota is confirmed. Naga's policy warns that free-tier prompts and outputs may be collected or used for training.; Create a Naga AI Bearer key, then use https://api.naga.ac/v1 as the OpenAI-compatible base URL. Never send sensitive data to the free tier without accepting its training policy. |
 | [Jiekou.AI](https://docs.jiekou.ai) | `jiekou` | `https://api.jiekou.ai/openai` | `JIEKOU_API_KEY` | ✓ OpenAI | Jiekou.AI multi-vendor model catalog. |
 | [AIHubMix](https://aihubmix.com) | `aihubmix` | `https://aihubmix.com/v1` | `AIHUBMIX_API_KEY` | ✓ OpenAI | AIHubMix OpenAI-compatible aggregator for text, image, and audio models. |
 | [EmpirioLabs AI](https://docs.empiriolabs.ai) | `empiriolabs` | `https://api.empiriolabs.ai/v1` | `EMPIRIOLABS_API_KEY` | ✓ OpenAI | EmpirioLabs multi-model inference API. |
@@ -393,7 +378,7 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 
 | Provider | Slug | API Base URL | Default Env Var | Wire Protocol | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [Mock Transport](https://github.com/memoryblock-io/aiplug) | `mock` | `In-memory (zero network)` | `—` | ✓ OpenAI | Built-in offline testing, stream chunk simulation, zero network calls |
+| [Mock Transport](https://github.com/docmd-io/aiplug) | `mock` | `In-memory (zero network)` | `-` | ✓ OpenAI | Built-in offline testing, stream chunk simulation, zero network calls |
 | [Ollama](https://ollama.com) | `ollama` | `http://localhost:11434/v1` | — | ✓ OpenAI | Easiest local setup; 50+ models |
 | [LM Studio](https://lmstudio.ai) | `lm-studio` | `http://localhost:1234/v1` | — | ✓ OpenAI | Best GUI; drag-and-drop models |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | `llama-cpp` | `http://localhost:8080/v1` | — | ✓ OpenAI | Foundation for most local tools |
@@ -468,12 +453,11 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [Rime](https://docs.rime.ai) | `rime` | `https://users.rime.ai/v1` | `RIME_API_KEY` | Native / Custom | Text-to-speech API. |
 | [Resemble AI](https://docs.resemble.ai/welcome) | `resemble` | `https://app.resemble.ai/api/v2` | `RESEMBLE_API_KEY` | Native / Custom | Voice cloning and TTS. Voices are project-specific; this is not an OpenAI chat API. |
 
-<a id="image-video-generation"></a><a id="image--video-generation-20"></a>
-## Image & Video Generation (20)
+<a id="image-video-generation"></a><a id="image--video-generation-17"></a>
+## Image & Video Generation (17)
 
 | Provider | Slug | API Base URL | Default Env Var | Wire Protocol | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| [Veo AI Free](https://veoaifree.com) | `veoaifree-web` | `https://veoaifree.com/wp-admin/admin-ajax.php` | — | ✓ OpenAI | Free video generation — VEO 3.1, Seedance. 6 requests/hour.; No auth required. Rate limited to 6 requests/hour per IP. |
 | [Agnes AI](https://agnes-ai.com) | `agnes` | `https://apihub.agnes-ai.com/v1` | `AGNES_API_KEY` | ✓ OpenAI | Permanently free API - no credit card required.; Get API key at agnes-ai.com |
 | [Runway](https://docs.dev.runwayml.com) | `runwayml` | `https://api.dev.runwayml.com/v1` | `RUNWAYML_API_KEY` | Native / Custom | Use your Runway API key in Authorization: Bearer <key>.; Runway video generation is task-based. |
 | [KIE.AI](https://kie.ai) | `kie` | `https://api.kie.ai/v1` | `KIE_API_KEY` | ✓ OpenAI | Image or video generation API. |
@@ -481,8 +465,6 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [Leonardo AI](https://leonardo.ai) | `leonardo` | `https://cloud.leonardo.ai/api/rest/v1` | `LEONARDO_API_KEY` | ✓ OpenAI | Get API key at leonardo.ai/developer |
 | [Ideogram](https://ideogram.ai) | `ideogram` | `https://api.ideogram.ai` | `IDEOGRAM_API_KEY` | ✓ OpenAI | Get API key at ideogram.ai/docs/api |
 | [Magnific](https://www.magnific.com) | `magnific` | `https://api.magnific.com/v1/ai/mystic` | `MAGNIFIC_API_KEY` | ✓ OpenAI | One-time ~€5 API credit for new accounts; pay-per-use afterward.; Get an API key at magnific.com/user/api-keys (header x-magnific-api-key). Legacy Freepik developer keys still work. |
-| [Suno](https://suno.ai) | `suno` | `https://studio-api.suno.ai/api/generate/v2` | `SUNO_API_KEY` | ✓ OpenAI | Paste session cookie from suno.ai (Clerk auth) |
-| [Udio](https://udio.com) | `udio` | `https://www.udio.com/api/generate-proxy` | `UDIO_API_KEY` | ✓ OpenAI | Paste session cookie from udio.com (Supabase auth) |
 | [Fal.ai](https://fal.ai) | `fal-ai` | `https://fal.run` | `FAL_AI_API_KEY` | Native / Custom | Image or video generation API. |
 | [Stability AI](https://stability.ai) | `stability-ai` | `https://api.stability.ai` | `STABILITY_AI_API_KEY` | Native / Custom | Image or video generation API. |
 | [Black Forest Labs](https://blackforestlabs.ai) | `black-forest-labs` | `https://api.bfl.ai` | `BLACK_FOREST_LABS_API_KEY` | Native / Custom | Image or video generation API. |
@@ -505,8 +487,8 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [Mixedbread AI](https://www.mixedbread.com) | `mixedbread` | `https://api.mixedbread.com/v1` | `MIXEDBREAD_API_KEY` | Native / Custom | Free-tier API key via signup, no credit card required.; Bearer API key for the Mixedbread embeddings API. |
 | [Pinecone Inference](https://docs.pinecone.io/guides/index-data/indexing-overview) | `pinecone` | `https://api.pinecone.io` | `PINECONE_API_KEY` | Native / Custom | Embedding and rerank API, not a chat completions endpoint. |
 
-<a id="oauth-developer-platforms"></a><a id="oauth--developer-platforms-22"></a>
-## OAuth & Developer Platforms (22)
+<a id="oauth-developer-platforms"></a><a id="oauth--developer-platforms-20"></a>
+## OAuth & Developer Platforms (20)
 
 | Provider | Slug | API Base URL | Default Env Var | Wire Protocol | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -516,7 +498,6 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [Grok Build](https://x.ai) | `grok-cli` | `https://cli-chat-proxy.grok.com/v1` | — | ✓ OpenAI | Sign in with your browser, or paste your ~/.grok/auth.json (or the JWT access token) from the Grok Build CLI; refresh_token is rotated automatically either way. |
 | [Qoder](https://qoder.com) | `qoder` | `https://api.qoder.com/v1` | — | ✓ OpenAI | OAuth / IDE subscription. Sign in through the official CLI or app; no separate API key in most cases. |
 | [Antigravity CLI](https://antigravity.google) | `agy` | `OAuth (provider-specific)` | — | Native / Custom | Import your Antigravity CLI (`agy`) login (paste/upload its token file), auto-detect a local CLI login, or sign in with Google. Shares the Antigravity backend (incl. Claude models). |
-| [Kiro AI](https://kiro.dev) | `kiro` | `https://codewhisperer.us-east-1.amazonaws.com/generateAssistantResponse` | — | Native / Custom | Free tier: 50 credits/month (~25K–100K tokens). ⚠️ Kiro ToS prohibits third-party proxy/harness use. |
 | [Amazon Q](https://aws.amazon.com/q/developer) | `amazon-q` | `OAuth (provider-specific)` | — | Native / Custom | Uses the same AWS Builder ID or imported refresh-token flow as Kiro, but keeps Amazon Q connections separate. |
 | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | `claude-code` | `https://api.anthropic.com/v1` | — | Native / Custom | OAuth / IDE subscription. Sign in through the official CLI or app; no separate API key in most cases. |
 | [Antigravity](https://antigravity.google) | `antigravity` | `OAuth (provider-specific)` | — | Native / Custom | OAuth / IDE subscription. Sign in through the official CLI or app; no separate API key in most cases. |
@@ -524,7 +505,6 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [Cursor IDE](https://cursor.com) | `cursor` | `https://api2.cursor.sh` | — | Native / Custom | OAuth / IDE subscription. Sign in through the official CLI or app; no separate API key in most cases. |
 | [Zed IDE](https://zed.dev) | `zed` | `OAuth (provider-specific)` | — | Native / Custom | Zed stores LLM provider credentials (OpenAI, Anthropic, Google, Mistral, xAI) in the OS keychain. Use the Import button below to discover and import them automatically. |
 | [Zed Hosted Models](https://zed.dev) | `zed-hosted` | `https://cloud.zed.dev` | — | ✓ OpenAI | Sign in with your Zed account (native-app sign-in). Distinct from the 'Zed IDE' credential-import entry above: this proxies chat completions through Zed's own hosted model aggregator (cloud.zed.dev), fronting A… |
-| [Trae](https://trae.ai) | `trae` | `https://core-normal.trae.ai/api/remote/v1` | — | ✓ OpenAI | Trae is an AI-native IDE by ByteDance (SOLO remote agent). Authorize via trae.ai in the popup, or sign in at solo.trae.ai and paste the Cloud-IDE-JWT (sent as 'Authorization: Cloud-IDE-JWT <token>', ~14-day lifetime) as the access token; web_id/biz_user_id/user_unique_id/scope/tenant/region propagate via providerSpecificData. No headless refresh for pasted tokens — re-paste on expiry. |
 | [Kimi Code CLI](https://www.kimi.com/code) | `kimi-coding` | `OAuth (provider-specific)` | — | Native / Custom | Sign in with the same Kimi account used by Kimi Code CLI. |
 | [Kilo Code](https://kilocode.ai) | `kilocode` | `https://api.kilo.ai/api/openrouter` | — | ✓ OpenAI | OAuth / IDE subscription. Sign in through the official CLI or app; no separate API key in most cases. |
 | [Cline](https://cline.bot) | `cline` | `https://api.cline.bot/api/v1` | — | ✓ OpenAI | OAuth / IDE subscription. Sign in through the official CLI or app; no separate API key in most cases. |
@@ -533,64 +513,21 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [Devin CLI](https://cli.devin.ai) | `devin-cli` | `OAuth (provider-specific)` | — | Native / Custom | Requires the Devin CLI binary. Run `devin auth login` to authenticate, or provide your WINDSURF_API_KEY. Install: https://cli.devin.ai |
 | [CodeBuddy CN](https://copilot.tencent.com) | `codebuddy-cn` | `https://copilot.tencent.com/v2` | — | ✓ OpenAI | Tencent CodeBuddy CN (copilot.tencent.com). Sign in via the official CLI device-code flow, or paste a direct API key (sent as Authorization: Bearer). Catalog: GLM / Kimi / MiniMax / DeepSeek / Hunyuan. |
 
-<a id="session-web-based-endpoints"></a><a id="session--web-based-endpoints-34"></a>
-## Session & Web-Based Endpoints (34)
-
-| Provider | Slug | API Base URL | Default Env Var | Wire Protocol | Notes |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| [ChatGPT Web (Clean Room)](https://chatgpt.com) | `chatgpt-web` | `https://chatgpt.com` | — | ✓ OpenAI | Paste Playwright-compatible storage-state JSON exported from a logged-in chatgpt.com browser context. Cookie headers and individual token values are not accepted. |
-| [ChatGPT Web (Codex)](https://chatgpt.com) | `chatgpt-web-codex` | `https://chatgpt.com` | — | ✓ OpenAI | Paste the full ChatGPT Cookie header. |
-| [Grok Web (Subscription)](https://grok.com) | `grok-web` | `https://grok.com/rest/app-chat/conversations/new` | — | ✓ OpenAI | Paste the full grok.com cookie line from DevTools → Application → Cookies. Include both `sso` and `sso-rw` (e.g. `sso=...; sso-rw=...`) — Grok's anti-bot rejects `sso` on its own. |
-| [Gemini Web (Free)](https://gemini.google.com) | `gemini-web` | `https://gemini.google.com/app` | — | ✓ OpenAI | Paste the full cookie header, the __Secure-1PSID value, or the JSON export containing cookies from gemini.google.com. Include __Secure-1PSIDTS and __Secure-1PSIDCC when available. |
-| [Perplexity Web (Pro/Max)](https://www.perplexity.ai) | `perplexity-web` | `https://www.perplexity.ai/rest/sse/perplexity_ask` | — | ✓ OpenAI | Paste your __Secure-next-auth.session-token cookie value from perplexity.ai |
-| [Blackbox Web (Subscription)](https://app.blackbox.ai) | `blackbox-web` | `https://app.blackbox.ai/api/chat` | — | ✓ OpenAI | Paste your __Secure-authjs.session-token value or full cookie header from app.blackbox.ai |
-| [Muse Spark Web (Meta AI)](https://www.meta.ai) | `muse-spark-web` | `https://www.meta.ai/api/graphql` | — | ✓ OpenAI | Free with login — Meta AI platform with Llama models.; Paste your ecto_1_sess cookie AND the ecto1:... WS auth token from meta.ai. Capture the ecto1: token in DevTools → Network → WS → the clippy request's Authorization query param. Example: ecto_1_sess=4240a308...NVDg0; ecto1:ABCD... |
-| [Claude Web](https://claude.ai) | `claude-web` | `https://claude.ai/api/organizations` | — | ✓ OpenAI | Paste your session cookie from claude.ai |
-| [DeepSeek Web](https://chat.deepseek.com) | `deepseek-web` | `https://chat.deepseek.com/api/v0/chat/completion` | — | ✓ OpenAI | Paste your userToken from chat.deepseek.com — DevTools → Application → Local Storage → userToken |
-| [Microsoft Copilot Web](https://copilot.microsoft.com) | `copilot-web` | `Web cookie / browser session` | — | Native / Custom | Paste the access_token from an authenticated copilot.microsoft.com request (DevTools → Network → Authorization), or export a HAR while logged in |
-| [Microsoft 365 Copilot (BizChat)](https://m365.cloud.microsoft/chat) | `copilot-m365-web` | `Web cookie / browser session` | — | Native / Custom | Sign in at m365.cloud.microsoft/chat, then open DevTools → Network → filter 'WS' → click the Chathub WebSocket connection. Copy both the access_token query parameter AND the account-specific Chathub path segment from its request URL (wss://…/Chathub/<path>?…&access_token=…). It is NOT an Authorization: Bearer header on an XHR/Fetch request. The token is short-lived; this is an unofficial integration. Optional: sto… |
-| [t3.chat (Pro/Free)](https://t3.chat) | `t3-web` | `https://t3.chat/api/chat` | — | ✓ OpenAI | Free tier gives limited model access. Pro ($8/month) unlocks 50+ models.; Open t3.chat in your browser, log in, then open DevTools → Application → Local Storage → https://t3.chat. Copy the value of 'convex-session-id'. Also open DevTools → Network, copy the Cookie header from any request. Paste both values here. See provider setup docs for a step-by-step guide. |
-| [Inner.ai (Subscription)](https://app.innerai.com) | `inner-ai` | `https://chatapi.innerai.com/chat` | — | ✓ OpenAI | Paste your token cookie and email separated by a space: open DevTools → Application → Cookies → .innerai.com, copy the token value, then append a space and your Inner.ai login email. Example: eyJhbG... user@example.com |
-| [Adapta.org (Adapta One Web)](https://agent.adapta.one) | `adapta-web` | `https://agent.adapta.one/api/chat/stream/v1` | — | ✓ OpenAI | Paste your __client cookie value from .clerk.agent.adapta.one (DevTools → Application → Cookies) |
-| [Arena (Free)](https://arena.ai) | `lmarena` | `https://arena.ai/nextjs-api/stream/create-evaluation` | — | ✓ OpenAI | Free model comparison platform (formerly LMArena) at arena.ai — Direct-chat catalog of chat models (GPT, Claude, Gemini, Llama, …). No subscription required.; Paste the full Cookie header from arena.ai (DevTools → Network → request → Cookie). Include arena-auth-prod-v1.0/.1… and cf_clearance/__cf_bm when present.; if Arena still 403s, set providerSpecificData.recaptchaV3Toke… |
-| [Tencent Yuanbao (Free)](https://yuanbao.tencent.com) | `yuanbao-web` | `https://yuanbao.tencent.com/api/chat` | — | ✓ OpenAI | Free consumer web session — DeepSeek V3/R1 and Hunyuan / Hunyuan-T1, optional web search. No subscription required. Rate limits apply.; Log in to yuanbao.tencent.com, then paste the full Cookie header (DevTools → Network → any /api request → Request Headers → Cookie). It must contain hy_user and hy_token. |
-| [Tencent AI Studio (Free)](https://aistudio.tencent.ai) | `tencent-aistudio-web` | `https://aistudio.tencent.ai/api/chat` | — | ✓ OpenAI | Free web session on Tencent AI Studio (aistudio.tencent.ai) — Direct chat with Hunyuan models (hy3-g, HunyuanDefault, Hunyuan3D). Cookie authentication.; Log in to aistudio.tencent.ai, open DevTools -> Network, copy any request Cookie header containing session tokens. |
-| [HuggingChat (Free)](https://huggingface.co/chat) | `huggingchat` | `https://huggingface.co/chat/conversation` | — | ✓ OpenAI | Free LLM chat — no subscription required. Rate limits apply.; Paste the full Cookie header from huggingface.co/chat (DevTools → Network → /chat/conversation → Request Headers → Cookie). It should include hf-chat and may also include token / aws-waf-token. |
-| [Poe Web (Subscription)](https://poe.com) | `poe-web` | `Web cookie / browser session` | — | Native / Custom | Paste your p-b cookie value from poe.com (DevTools → Application → Cookies → p-b) |
-| [Venice Web (Privacy)](https://venice.ai) | `venice-web` | `Web cookie / browser session` | — | Native / Custom | Paste your session cookie from venice.ai (DevTools → Application → Cookies) |
-| [v0 Vercel Web (Code Gen)](https://v0.dev) | `v0-vercel-web` | `Web cookie / browser session` | — | Native / Custom | Paste your session cookie from v0.dev (DevTools → Application → Cookies) |
-| [Kimi Web](https://www.kimi.ai) | `kimi-web` | `https://www.kimi.ai` | — | ✓ OpenAI | Paste access_token from www.kimi.ai DevTools → Application → Local Storage. A legacy kimi-auth cookie is also accepted. |
-| [Dola Web (ByteDance)](https://www.dola.com) | `doubao-web` | `https://www.dola.com/chat/completion` | — | ✓ OpenAI | Paste the full Cookie header from www.dola.com. It should include sessionid, ttwid, and s_v_web_id. If s_v_web_id is unavailable, fp=verify_... from a chat/completion request URL can be used as a fallback. |
-| [Gemini Business (Enterprise)](https://business.gemini.google) | `gemini-business` | `https://business.gemini.google/home` | — | ✓ OpenAI | Free for Google Workspace enterprise accounts — enterprise Gemini models (Pro, Flash, image, video) via direct StreamGenerate HTTP API. No subscription required, just enterprise SSO.; From your enterprise account: open business.gemini.google/home/cid/{your-cid}, then copy __Secure-1PSID and __Secure-1PSIDTS cookies from DevTools → Application → Cookies. Paste as a cookie header below. |
-| [ZenMux Free (Web)](https://zenmux.ai) | `zenmux-free` | `https://zenmux.ai/api/anthropic/v1` | — | ✓ OpenAI | Free tier (5 Flows/5h, 38.64 Flows/week) — DeepSeek V3.2, GLM 4.7 Flash Free and more. No subscription required.; Login at zenmux.ai, then export all cookies using EditThisCookie or Cookie-Editor and paste the full Cookie header string here. Refresh every ~30 days. |
-| [TinyCMS Web (Free/Sub)](https://site.tinycms.xyz) | `tinycms-web` | `https://gov.freegpt.win/api/openai/oneapi/v1` | — | ✓ OpenAI | Free tier has access to GPT 5.4, Gemini 3.5, and Grok 4.20 models. No login required. Subscription grants 300 requests/day for advanced models.; Go to site.tinycms.xyz, open DevTools → Application → Local Storage, copy the value of 'app-config-uuid' (starts with 'R'), and paste it here. |
-| [Z.ai Web](https://chat.z.ai) | `zai-web` | `https://chat.z.ai` | — | ✓ OpenAI | Consumer web session for the four models currently visible in chat.z.ai. Distinct from the API-key zai/glm providers.; Copy the "token" value from chat.z.ai → DevTools → Application → Local Storage. Do not copy cookies |
-| [PromptQL (Unofficial/Experimental)](https://prompt.ql.app) | `promptql` | `https://data.prompt.ql.app/promptql/playground-v2-hge/v1/graphql` | — | ✓ OpenAI | Paste the Bearer JWT from prompt.ql.app DevTools → Network → graphql → Authorization (token only). Optional projectId + session Cookie for refresh. |
-| [Notion AI Web (Unofficial/Experimental)](https://www.notion.so) | `notion-web` | `https://app.notion.com/api/v3/runInferenceTranscript` | — | ✓ OpenAI | Paste only the token_v2 cookie VALUE from app.notion.com (DevTools → Application → Cookies → token_v2). Do not paste token_v2= or the full Cookie header. Workspace is auto-detected; space_id / notion_user_id are optional. |
-| [Adobe Firefly (Image/Video)](https://firefly.adobe.com) | `adobe-firefly` | `Web cookie / browser session` | — | Native / Custom | RECOMMENDED: firefly.adobe.com signed-in → F12 → Network → click firefly-3p.ff.adobe.io (generate-async or models/discovery) → Request Headers → Authorization → copy the token AFTER 'Bearer ' (starts with eyJ…). Cookie-only from firefly.adobe.com mints a GUEST token → 401/403; only multi-domain IMS cookies (adobelogin.com) or that Bearer JWT work. Unofficial/experimental media + Limits. |
-| [HyperAgent (Unofficial/Experimental)](https://hyperagent.com) | `hyperagent` | `https://hyperagent.com/api/threads` | — | ✓ OpenAI | Paste the full Cookie header from hyperagent.com (DevTools → Network → any request → Request Headers → Cookie). Session cookies power chat + billing usage. |
-| [Conol (Unofficial/Experimental)](https://conol.ai) | `conol-web` | `https://conol.ai/api/sessions` | — | ✓ OpenAI | Use browser sign-in, or paste the full Cookie header from conol.ai. The __Secure-better-auth.session_token cookie is required. |
-| [MaxAI](https://www.maxai.co) | `maxai` | `https://api.maxai.me` | — | ✓ OpenAI | Sign in once (email code or browser) to mint a MaxAI access token. |
-| [UC (uncensored.com)](https://uncensored.com) | `uc` | `https://internal-6.pubyar.com` | — | ✓ OpenAI | Sign in once with an email code to bootstrap a UC (uncensored.com) subscription session.; you only re-run the email login about once a month when the subscription session rolls over. |
-
-<a id="free-no-auth-endpoints"></a><a id="free--no-auth-endpoints-10"></a>
-## Free & No-Auth Endpoints (10)
+<a id="free-no-auth-endpoints"></a><a id="free--no-auth-endpoints-7"></a>
+## Free & No-Auth Endpoints (7)
 
 | Provider | Slug | API Base URL | Default Env Var | Wire Protocol | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | [Devin CLI Agentic Bridge](https://docs.devin.ai/work-with-devin/devin-cli) | `devin-cli-agentic` | `No-auth public endpoint` | — | Native / Custom | Authentication is owned by the official Devin CLI in its isolated bridge volume.; This provider accepts only the official Devin CLI over local ACP stdio and never falls back to another provider. |
 | [OpenCode Free](https://opencode.ai) | `opencode` | `https://opencode.ai/zen/v1` | — | ✓ OpenAI | No API key required — public OpenCode endpoint with Kimi, GLM, Qwen, MiMo, MiniMax models.; No API key required — uses OpenCode's public free endpoint.; OpenCode Free uses the public OpenCode endpoint (https://opencode.ai/zen/v1). No signup or API key needed. Rate limits apply. |
-| [DuckDuckGo AI Chat](https://duckduckgo.com/duckchat) | `duckduckgo-web` | `https://duck.ai/duckchat/v1/chat` | — | ✓ OpenAI | Free — anonymous access to multiple AI models via DuckDuckGo.; No credentials required — DuckDuckGo AI Chat is anonymous and free. |
-| [Cloudflare AI Playground](https://playground.ai.cloudflare.com) | `cloudflare-playground` | `https://playground.ai.cloudflare.com` | — | ✓ OpenAI | Free — Cloudflare's AI Playground: GLM 5.2, Kimi K2.7 Code, DeepSeek V4 Pro, gpt-oss-120B and 16 more. No account, no API key.; No credentials required — anonymous browser sessions over a reverse-engineered cf_agent WebSocket protocol (Playwright transport).; Cloudflare AI Playground uses a reverse-engineered anonymous WebSocket protocol (no official API). Requires Playwright with a Chromium browser on first reque… |
-| [Chipotle Pepper AI (Free)](https://amelia.chipotle.com) | `chipotle` | `https://amelia.chipotle.com` | — | ✓ OpenAI | Free — Chipotle's Pepper AI (IPsoft Amelia). Anonymous sessions, no API key. Rate-limited.; No credentials required. Uses Chipotle's public support chatbot via reverse-engineered SockJS/STOMP protocol. |
 | [Augment (Auggie CLI)](https://augmentcode.com) | `auggie` | `No-auth public endpoint` | — | Native / Custom | Local passthrough — runs the Augment CLI (`auggie`) on this machine.; Augment (Auggie CLI) requires the `auggie` binary installed and authenticated locally (`auggie login`). |
 | [ZCode (GLM Coding Plan)](https://zcode.z.ai) | `zcode` | `No-auth public endpoint` | — | Native / Custom | The local ZCode app-server uses the existing builtin:zai-coding-plan login.; ZCode runs locally through its native app-server. |
 | [OpenAI Codex (App-Server)](https://developers.openai.com/codex/cli) | `codex-app-server` | `No-auth public endpoint` | — | Native / Custom | The Codex CLI app-server manages its own ChatGPT sign-in (~/.codex/auth.json, auto-refreshed). Use u201cSign in with ChatGPTu201d if the CLI is not yet authenticated.; OpenAI Codex (App-Server) drives the Codex CLI's local app-server (JSON-RPC over WebSocket). Requires the codex CLI reachable at the… |
 | [UncloseAI](https://uncloseai.com) | `uncloseai` | `https://hermes.ai.unturf.com/v1` | — | ✓ OpenAI | Free forever — no signup, no credit card. OpenAI-compatible endpoints.; No auth required. API accepts any non-empty string as key for identification. If older built-in models return 404, use Available Models → Import from /models or Auto-Sync; verified live model: solidrust/Hermes-3-Llama-3.1-8B-AWQ.; UncloseAI needs no API key. API accepts any non-empty string as key for identification. If older built-in models r… |
 | [AI Horde](https://aihorde.net) | `aihorde` | `https://oai.aihorde.net/v1` | — | ✓ OpenAI | Crowdsourced inference from volunteer GPUs. Throughput is a shared queue, not a quota: there is no RPM/RPD cap, but waits grow when the network is busy.; No API key required — uses AI Horde's documented anonymous key. Adding a free aihorde.net key is optional and only buys higher queue priority (kudos).; AI Horde routes to volunteer-run workers, so chat and image jobs can take minutes and tool calling is unavailab… |
 
-<a id="domain-specific-specialized-ai"></a><a id="domain-specific--specialized-ai-6"></a>
-## Domain-Specific & Specialized AI (6)
+<a id="domain-specific-specialized-ai"></a><a id="domain-specific--specialized-ai-5"></a>
+## Domain-Specific & Specialized AI (5)
 
 | Provider | Slug | API Base URL | Default Env Var | Wire Protocol | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -599,7 +536,6 @@ Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compa
 | [v0 (Vercel)](https://v0.dev) | `v0-vercel` | `https://api.v0.dev/v1` | `V0_VERCEL_API_KEY` | ✓ OpenAI | Specialized API. See official docs for setup. |
 | [Dify](https://dify.ai) | `dify` | `https://api.dify.ai` | `DIFY_API_KEY` | ✓ OpenAI | Free open-source AI app builder + RAG platform.; Get API key from your Dify instance. |
 | [Jev API Pro](https://jevapi.pro) | `jev-api-pro` | `https://jevapi.pro/api/v1` | `JEV_API_PRO_API_KEY` | Native / Custom | Independent REST API for TypeSafe's Jev decision model (via OpenRouter); POST /decisions returns a typed label, confidence, and needsReview flag. Custom API format; keys need a paid access period. |
-| [Jev Agent](https://jev-agent.com/api-access) | `jev-agent` | `https://jev-agent.com/api/v1` | `JEV_AGENT_KEY` | Native / Custom | Independent Jev AI model API (unofficial relay for TypeSafe Jev / System One). Free jv_live_ key: 5 credits/month (1 credit = 1k input tokens). POST /systemone, /classify, /decisions. Not affiliated with TypeSafe AI. |
 
 <a id="cloud-coding-autonomous-agents"></a><a id="cloud-coding--autonomous-agents-3"></a>
 ## Cloud Coding & Autonomous Agents (3)
