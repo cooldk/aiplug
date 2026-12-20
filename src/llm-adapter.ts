@@ -3,7 +3,7 @@
  * multi-agent platforms, and custom automations.
  *
  * This shape is provider-agnostic and provides a standard `converse` and
- * `converseStream` contract across all 490+ transports.
+ * `converseStream` contract across all 430+ transports.
  *
  * Two implementations ship in this file:
  *   - `createLLMAdapter(config)` builds a fully-typed adapter backed by

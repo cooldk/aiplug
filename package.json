@@ -1,7 +1,7 @@
 {
   "name": "aiplug",
   "version": "0.2.5",
-  "description": "A lightweight runtime that unifies 490+ AI providers behind a single, OpenAI-compatible API.",
+  "description": "A lightweight runtime that unifies 430+ official AI providers behind a single, OpenAI-compatible API.",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -86,12 +86,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mgks/aiplug.git"
+    "url": "git+https://github.com/docmd-io/aiplug.git"
   },
   "bugs": {
-    "url": "https://github.com/mgks/aiplug/issues"
+    "url": "https://github.com/docmd-io/aiplug/issues"
   },
   "homepage": "https://docs.docmd.io/aiplug/",
-  "funding": "https://github.com/sponsors/mgks",
+  "funding": "https://github.com/sponsors/docmd-io",
   "license": "MIT"
 }

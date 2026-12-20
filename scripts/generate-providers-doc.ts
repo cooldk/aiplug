@@ -30,7 +30,6 @@ const categoryOrder = [
   'Image / Video',
   'Embeddings',
   'OAuth',
-  'Web Cookie',
   'No-auth',
   'Specialized',
   'Cloud Agent',
@@ -48,7 +47,6 @@ const categoryTitles: Record<string, string> = {
   'Image / Video': 'Image & Video Generation',
   Embeddings: 'Dedicated Embeddings & Vector Providers',
   OAuth: 'OAuth & Developer Platforms',
-  'Web Cookie': 'Session & Web-Based Endpoints',
   'No-auth': 'Free & No-Auth Endpoints',
   Specialized: 'Domain-Specific & Specialized AI',
   'Cloud Agent': 'Cloud Coding & Autonomous Agents',
@@ -63,9 +61,9 @@ for (const cat of categoryOrder) {
 grouped['Local']?.unshift({
   name: 'Mock Transport',
   slug: 'mock',
-  website: 'https://github.com/memoryblock-io/aiplug',
+  website: 'https://github.com/docmd-io/aiplug',
   api_base_url: 'In-memory (zero network)',
-  env_variable: '—',
+  env_variable: '-',
   openai_compatible: true,
   notes: 'Built-in offline testing, stream chunk simulation, zero network calls',
 });
@@ -73,9 +71,9 @@ grouped['Local']?.unshift({
 grouped['Aggregator']?.unshift({
   name: 'AIPlug Fallback Router',
   slug: 'fallback',
-  website: 'https://github.com/memoryblock-io/aiplug',
+  website: 'https://github.com/docmd-io/aiplug',
   api_base_url: 'Multi-provider failover chain',
-  env_variable: '—',
+  env_variable: '-',
   openai_compatible: true,
   notes: 'Automatic failover across multiple providers on 429, timeout, or network outage',
 });
@@ -85,7 +83,13 @@ for (const p of providers) {
   grouped[cat]?.push(p);
 }
 
-let md = `# Supported Providers Directory (490+ Providers, 930+ Routes)\n\n`;
+const registryPath = path.resolve('data/registry.json');
+const registryData = fs.existsSync(registryPath)
+  ? JSON.parse(fs.readFileSync(registryPath, 'utf8'))
+  : null;
+const routeCount = registryData?.totalProviders ?? providers.length;
+
+let md = `# Supported Providers Directory (${providers.length} Providers, ${routeCount} Routes)\n\n`;
 md += `This document contains the complete, authoritative reference of all supported AI providers and runtime transports in **AIPlug**.\n\n`;
 md += `Every provider listed below can be plugged into the AIPlug SDK, the OpenAI-compatible HTTP gateway, or the \`aiplug\` CLI.\n\n`;
 
